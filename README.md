@@ -1,162 +1,245 @@
-Gesture-Controlled Music Player
+# Gesture-Controlled Music Player
 
-This project is a computer vision-based application that enables users to control music playback using hand gestures captured through a webcam. It uses real-time hand tracking to interpret gestures and map them to actions such as play, pause, next, and previous. The system combines computer vision and audio processing to provide a touchless and interactive experience.
+A computer vision-based music player that allows users to control music playback using hand gestures captured through a webcam. Built using Python, OpenCV, MediaPipe, and Pygame, the application provides a touchless music control experience without requiring a keyboard or mouse.
 
-Project Overview
+## 1. Project Overview
 
-The application captures live video using a webcam and processes each frame to detect hand landmarks. Based on finger positions, it identifies specific gestures and translates them into music control commands. Audio playback is handled locally, allowing the system to function without an internet connection.
+The application captures live webcam video and processes each frame to detect hand landmarks. It analyzes finger positions to recognize predefined gestures and converts them into music playback commands.
 
-Key Features
+Audio playback is managed locally using Pygame, allowing the application to work without an internet connection.
 
-Real-time hand gesture recognition using a webcam
-Touchless music control system
-Support for multiple songs in MP3 format
-Dynamic gesture detection with visual feedback
-Display of current gesture, playback state, and song name
-Lightweight system that runs locally without internet dependency
+## 2. Key Features
 
-How the System Works
+- Real-time hand gesture recognition using a webcam.
+- Touchless music playback control.
+- Support for multiple MP3 audio files.
+- Hand landmark detection using MediaPipe.
+- Dynamic gesture recognition with visual feedback.
+- Displays the detected gesture and playback status.
+- Shows the currently playing song name.
+- Lightweight application that runs locally without internet access.
 
-Step 1
-The webcam captures live video frames using OpenCV.
+## 3. How the System Works
 
-Step 2
-Frames are processed and converted into RGB format.
+The application follows a real-time computer vision processing pipeline.
 
-Step 3
-MediaPipe detects hand landmarks from each frame.
+**Step 1: Webcam Capture**
 
-Step 4
-The system analyzes finger positions to determine gestures.
+OpenCV captures live video frames from the webcam.
 
-Step 5
-Recognized gestures are mapped to music control commands.
+**Step 2: Image Processing**
 
-Step 6
-Pygame handles audio playback based on detected gestures.
+Captured frames are processed and converted from BGR to RGB format for MediaPipe.
 
-Gesture Mapping
+**Step 3: Hand Detection**
 
-Thumb raised (Thumbs Up)
-Action: Play or Pause toggle
+MediaPipe Hand Landmarker identifies 21 landmarks on the detected hand.
 
-Only Index finger raised
-Action: Next song
+**Step 4: Gesture Recognition**
 
-Index and Middle fingers raised
-Action: Previous song
+The application analyzes finger positions and determines which predefined gesture is being performed.
 
-Project Structure
+**Step 5: Command Mapping**
 
-gesture-music-player/ (GestureController.py, hand_landmarker.task, songs/song1.mp3)
+Recognized gestures are mapped to music playback actions.
 
-Dependencies
+**Step 6: Audio Playback**
 
-Install all required dependencies using pip:
+Pygame Mixer executes the corresponding audio commands, including play, pause, next, and previous.
 
-pip install opencv-python mediapipe pygame numpy
+## 4. Gesture Mapping
 
-Library Purpose
+The application supports the following hand gestures:
 
-OpenCV handles webcam input and image processing
-MediaPipe detects and tracks hand landmarks
-Pygame plays and controls audio files
-NumPy supports numerical operations
+| Hand Gesture | Action |
+|---|---|
+| Thumbs Up | Play / Pause |
+| Only Index Finger Raised | Next Song |
+| Index and Middle Fingers Raised | Previous Song |
 
-Installation and Setup
+## 5. Project Structure
 
-Step 1
-Download or clone the repository:
+```text
+gesture-music-player/
+│
+├── GestureController.py
+├── hand_landmarker.task
+├── requirements.txt
+│
+└── songs/
+    ├── song1.mp3
+    ├── song2.mp3
+    └── song3.mp3
+```
 
-git clone <your-repo-link>
-cd gesture-music-player
+**File Description:**
 
-Step 2
-Install dependencies:
+- `GestureController.py` – Main application containing webcam processing, hand tracking, gesture recognition, and music controls.
+- `hand_landmarker.task` – MediaPipe hand landmark detection model.
+- `requirements.txt` – Python dependencies.
+- `songs/` – Directory containing MP3 audio files.
 
+## 6. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main application development |
+| OpenCV | Webcam access and image processing |
+| MediaPipe | Real-time hand detection and landmark tracking |
+| Pygame | Audio playback and music controls |
+| NumPy | Numerical operations and data processing |
+
+## 7. Dependencies
+
+Install the required Python libraries using:
+
+```bash
 pip install -r requirements.txt
+```
 
-Step 3
-Add your music files by placing MP3 files inside the songs folder
+Alternatively, install them individually:
 
-Step 4
-Ensure that the file hand_landmarker.task is present in the root directory
+```bash
+pip install opencv-python mediapipe pygame numpy
+```
 
-Running the Application
+## 8. Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone <your-repo-link>
+```
+
+Navigate to the project directory:
+
+```bash
+cd gesture-music-player
+```
+
+### Step 2: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 3: Add Music Files
+
+Place your MP3 audio files inside the `songs` directory.
+
+### Step 4: Add the Hand Detection Model
+
+Ensure that `hand_landmarker.task` is available in the project root directory.
+
+## 9. Running the Application
 
 Execute the following command:
 
+```bash
 python GestureController.py
+```
 
-Once started:
+Once the application starts:
 
-A webcam window will open
-The system begins detecting gestures in real time
-Music playback starts automatically
+1. The webcam window opens.
+2. The system begins detecting hand movements.
+3. Recognized gestures are displayed on the screen.
+4. Music playback is controlled through the detected gestures.
 
-User Interface
+## 10. User Interface
 
-The application window displays:
+The application displays real-time information through an OpenCV window.
 
-Detected gesture in the top-left corner
-Playback status such as Playing or Paused
-Current song name
+The interface includes:
 
-Technical Details
+- Detected hand gesture.
+- Current playback status, such as Playing or Paused.
+- Currently selected song name.
+- Visual feedback based on recognized gestures.
 
-Hand Detection
+## 11. Technical Implementation
 
-Uses MediaPipe Hand Landmarker model
-Detects 21 key landmarks per hand
-Tracks one hand for simplicity
+### Hand Detection
 
-Gesture Recognition Logic
+The application uses the MediaPipe Hand Landmarker model to detect and track 21 hand landmarks.
 
-Based on relative positions of finger landmarks
-Compares tip and joint coordinates to determine if a finger is raised
-Applies thresholds to reduce noise and false detection
+These landmarks represent important hand positions, including:
 
-Audio Control
+- Wrist.
+- Finger joints.
+- Fingertips.
 
-Managed using Pygame mixer module
-Supports play, pause, resume, and track switching
+The landmark coordinates are used to analyze finger positions and identify gestures.
 
-Limitations
+### Gesture Recognition Logic
 
-Only supports MP3 format
-Requires a functional webcam
-Gesture detection may vary under poor lighting conditions
-No graphical user interface beyond the OpenCV window
-Currently supports only one hand
+Gesture recognition is based on the relative positions of finger landmarks.
 
-Future Improvements
+The application compares fingertip and joint coordinates to determine whether individual fingers are raised or lowered.
 
-Add volume control gestures
-Improve gesture stability using smoothing techniques
-Support additional file formats such as WAV and FLAC
-Build a graphical user interface
-Add playlist and shuffle functionality
-Improve gesture classification using machine learning
+The recognized finger combinations are then matched with predefined music control commands.
 
-Troubleshooting
+### Audio Control
 
-No songs detected
+Pygame Mixer handles local audio playback.
 
-Ensure the songs folder exists
-Check that files have MP3 extension
+The application supports:
 
-Webcam not working
+- Play music.
+- Pause playback.
+- Resume playback.
+- Switch to the next song.
+- Switch to the previous song.
 
-Verify camera permissions
-Check if another application is using the webcam
+## 12. Limitations
 
-Gestures not recognized properly
+- Currently supports MP3 audio files.
+- Requires a functional webcam.
+- Gesture recognition accuracy may decrease under poor lighting conditions.
+- Hand detection requires the hand to remain reasonably visible.
+- The application currently supports tracking one hand.
+- The interface is displayed through an OpenCV window rather than a separate graphical application.
 
-Improve lighting conditions
-Keep the hand clearly visible in the frame
-Avoid background clutter
+## 13. Future Improvements
 
-Audio not playing
+Potential improvements include:
 
-Verify Pygame installation
-Check if the audio device is available
+- Add hand gestures for volume control.
+- Improve gesture stability using smoothing techniques.
+- Support additional audio formats such as WAV and FLAC.
+- Develop a dedicated graphical user interface.
+- Add playlist management and shuffle functionality.
+- Improve gesture classification using machine learning.
+
+## 14. Troubleshooting
+
+### No Songs Detected
+
+- Ensure the `songs` directory exists.
+- Check that audio files use the `.mp3` extension.
+- Verify that the directory contains supported audio files.
+
+### Webcam Not Working
+
+- Check camera permissions.
+- Ensure another application is not using the webcam.
+- Verify that the correct camera is available.
+
+### Gestures Not Recognized Properly
+
+- Improve lighting conditions.
+- Keep the hand clearly visible.
+- Avoid excessive background clutter.
+- Position the hand within the camera frame.
+
+### Audio Not Playing
+
+- Verify that Pygame is installed correctly.
+- Check whether the audio output device is available.
+- Ensure that the MP3 files are valid and accessible.
+
+---
+
+## Conclusion
+
+The Gesture-Controlled Music Player demonstrates how computer vision and hand gesture recognition can be used to create an interactive, touchless music control system. By combining OpenCV, MediaPipe, and Pygame, the project provides a simple way to control local music playback through real-time hand movements.
