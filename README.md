@@ -4,12 +4,6 @@
 
 A local music player controlled by hand gestures. The WavyBeats React desktop-style interface talks to a Python FastAPI service; OpenCV, MediaPipe, and Pygame remain responsible for camera capture, gesture recognition, and audio playback. Camera and music data stay on your computer.
 
-## Screenshots
-
-| Dashboard | Music library |
-| --- | --- |
-| Screenshot placeholder | Screenshot placeholder |
-
 ## Features
 
 - Discover and play MP3 files in `Songs/`.
