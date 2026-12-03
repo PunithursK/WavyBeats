@@ -1,0 +1,15 @@
+{
+  "name": "wavybeats",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "start": "concurrently --kill-others --names backend,frontend --prefix \"[{name}]\" --prefix-colors red,cyan \".venv\\\\Scripts\\\\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000\" \"npm --workspace frontend run dev -- --host 127.0.0.1\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
