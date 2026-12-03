@@ -1,28 +1,58 @@
+# Python environments and generated files
 .venv/
 .venv*/
+venv/
 __pycache__/
 *.py[cod]
-frontend/node_modules/
-frontend/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Keep user-provided music out of the repository.
+# Node dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Application logs and local caches
+logs/
+*.log
+.cache/
+
+# User-provided music (including common formats)
 *.mp3
+*.mp2
 *.wav
 *.flac
 *.m4a
 *.aac
 *.ogg
+*.amr
 *.opus
 *.wma
 *.aiff
 *.aif
+*.caf
 *.alac
 *.ape
+*.mpc
+*.mka
 *.mid
 *.midi
 *.m4p
 *.oga
 *.wv
+*.tta
+*.dsf
+*.dff
+*.3ga
 
 /Songs/**
 !/Songs/.gitkeep
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+

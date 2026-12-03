@@ -1,5 +1,6 @@
 """Thread-safe camera, gesture-recognition, and music-playback controller."""
 
+import os
 import sys
 import threading
 import time
@@ -27,7 +28,7 @@ else:
 
 
 ROOT_DIR = Path(__file__).resolve().parent
-SONGS_DIR = ROOT_DIR / "Songs"
+SONGS_DIR = Path(os.environ.get("WAVYBEATS_SONGS_DIR", str(ROOT_DIR / "Songs")))
 MODEL_PATH = ROOT_DIR / "hand_landmarker.task"
 GESTURE_COOLDOWN = 3
 STABLE_FRAMES = 5

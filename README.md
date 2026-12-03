@@ -4,6 +4,12 @@
 
 A local music player controlled by hand gestures. The WavyBeats React desktop-style interface talks to a Python FastAPI service; OpenCV, MediaPipe, and Pygame remain responsible for camera capture, gesture recognition, and audio playback. Camera and music data stay on your computer.
 
+## Screenshots
+
+| Dashboard | Music library |
+| --- | --- |
+| Screenshot placeholder | Screenshot placeholder |
+
 ## Features
 
 - Discover and play MP3 files in `Songs/`.
@@ -18,6 +24,24 @@ A local music player controlled by hand gestures. The WavyBeats React desktop-st
 - Adjust five real-time audio bands with equalizer presets and a reset control.
 - Receive playback, gesture, and compressed camera-frame updates over a local WebSocket.
 
+## Project structure
+
+```text
+WavyBeats/
+├── backend/main.py             # FastAPI HTTP and WebSocket API
+├── frontend/                   # React + Vite application
+│   └── src/
+├── tests/                      # Python unit and API integration tests
+├── Songs/.gitkeep              # Empty local music-library directory
+├── GestureController.py        # Audio, camera, and gesture controller
+├── hand_landmarker.task        # MediaPipe hand-landmark model asset
+├── package.json                # Root npm workspace and start command
+├── package-lock.json           # Root workspace dependency lockfile
+└── requirements.txt            # Python backend dependencies
+```
+
+`npm install` from the repository root installs the frontend workspace and startup dependencies. The root `package-lock.json` is the single npm lockfile.
+
 ## Requirements
 
 - Python 3.10 through 3.13.
@@ -29,7 +53,7 @@ The MediaPipe model is included at the project root as `hand_landmarker.task`. N
 
 ## Install
 
-Install Python 3.10–3.13, Node.js 18 or later, and npm. From the project root in PowerShell, create the Python environment and install the backend and frontend dependencies once:
+Install Python 3.10–3.13, Node.js 18 or later, and npm. From the project root in PowerShell, create the Python environment and install the backend and frontend dependencies once. The example uses Python 3.13; substitute your installed supported version in the `py -3.13` command if needed:
 
 ```powershell
 py -3.13 -m venv .venv
@@ -60,6 +84,21 @@ Open the local address printed by Vite, normally `http://127.0.0.1:5173`.
 3. Uploaded tracks appear in the library as soon as the upload completes. No restart is needed.
 
 Uploads are stored locally in `Songs/`; WavyBeats does not bundle sample music or send your tracks to a remote service. The application currently accepts valid MP3 files (up to 50 MB each). Git ignores music files and all `Songs/` contents except the empty `.gitkeep`, so personal music is not included when publishing the project.
+
+## Validate changes
+
+Run the backend tests and build the frontend from the project root:
+
+```powershell
+python -m unittest discover -s tests -v
+npm --workspace frontend run build
+```
+
+## MediaPipe model and licensing
+
+The `hand_landmarker.task` file is the 7.8 MB MediaPipe Hand Landmarker float16 v1 model asset, available from [Google's model host](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) and documented in the [official Hand Landmarker guide](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker). The upstream [model card](https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full) identifies this asset and declares **Apache License 2.0**, citing the [Google model card](https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full/blob/main/Model%20Card%20Hand%20Tracking%20%28Lite_Full%29%20with%20Fairness%20Oct%202021.pdf). Preserve the upstream license notices and comply with the license when redistributing the model. The MediaPipe source repository also uses [Apache License 2.0](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE).
+
+The WavyBeats repository does not currently declare a project license. A `LICENSE` file is intentionally not included until the project owner confirms which license to use.
 
 For direct backend-only development, the existing entry points remain available:
 

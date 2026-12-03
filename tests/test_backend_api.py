@@ -3,6 +3,7 @@ import os
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -15,6 +16,12 @@ from websockets.sync.client import connect
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def make_test_mp3(frame_count=50):
+    frame_header = bytes.fromhex("FF FB 90 64")
+    frame_size = 417
+    return (frame_header + bytes(frame_size - len(frame_header))) * frame_count
+
+
 class BackendApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -22,13 +29,19 @@ class BackendApiTests(unittest.TestCase):
             sock.bind(("127.0.0.1", 0))
             cls.port = sock.getsockname()[1]
         cls.base_url = "http://127.0.0.1:" + str(cls.port)
-        cls.uploaded_song_names = []
+        cls.songs_temp = tempfile.TemporaryDirectory(prefix="wavybeats-api-tests-")
+        cls.songs_directory = Path(cls.songs_temp.name) / "Songs"
+        cls.songs_directory.mkdir()
+        test_audio = make_test_mp3()
+        (cls.songs_directory / "test-song-one.mp3").write_bytes(test_audio)
+        (cls.songs_directory / "test-song-two.mp3").write_bytes(test_audio)
         cls._start_server()
 
     @classmethod
     def _start_server(cls):
         environment = os.environ.copy()
         environment["SDL_AUDIODRIVER"] = "dummy"
+        environment["WAVYBEATS_SONGS_DIR"] = str(cls.songs_directory)
         cls.server = subprocess.Popen(
             [
                 sys.executable,
@@ -70,11 +83,7 @@ class BackendApiTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls._stop_server()
-        songs_dir = ROOT / "Songs"
-        for name in cls.uploaded_song_names:
-            path = songs_dir / name
-            if path.parent == songs_dir and path.name.startswith("api-upload-test"):
-                path.unlink(missing_ok=True)
+        cls.songs_temp.cleanup()
 
     @classmethod
     def request(cls, method, path, payload=None):
@@ -181,7 +190,7 @@ class BackendApiTests(unittest.TestCase):
             self.assertTrue(message["backend"])
 
     def test_song_upload_validates_mp3_and_skips_existing_audio(self):
-        existing_audio = (ROOT / "Songs" / "song 1.mp3").read_bytes()
+        existing_audio = (self.songs_directory / "test-song-one.mp3").read_bytes()
         title_one = b"api-upload-test-one".ljust(30, b"\0")
         title_two = b"api-upload-test-two".ljust(30, b"\0")
         title_three = b"api-upload-test-three".ljust(30, b"\0")
@@ -199,8 +208,6 @@ class BackendApiTests(unittest.TestCase):
                 ("not-a-song.txt", b"not an mp3"),
             ]
         )
-        self.uploaded_song_names.extend(song["name"] for song in result.get("uploaded", []))
-
         self.assertEqual(code, 200)
         self.assertEqual(
             [song["name"] for song in result["uploaded"]],
@@ -225,7 +232,7 @@ class BackendApiTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(result["track_count"], 4)
         self.assertNotIn("api-upload-test.mp3", [song["name"] for song in result["songs"]])
-        self.assertFalse((ROOT / "Songs" / "api-upload-test.mp3").exists())
+        self.assertFalse((self.songs_directory / "api-upload-test.mp3").exists())
 
     def test_equalizer_api_applies_processing_or_reports_unsupported(self):
         status_code, status = self.request("GET", "/api/status")
